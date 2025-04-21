@@ -1,0 +1,14 @@
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/bin/Debug/net8.0/Entity.deps.json
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/bin/Debug/net8.0/Entity.runtimeconfig.json
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/bin/Debug/net8.0/Entity.dll
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/bin/Debug/net8.0/Entity.pdb
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.csproj.AssemblyReference.cache
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.GeneratedMSBuildEditorConfig.editorconfig
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.AssemblyInfoInputs.cache
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.AssemblyInfo.cs
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.csproj.CoreCompileInputs.cache
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.dll
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/refint/Entity.dll
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.pdb
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.genruntimeconfig.cache
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/ref/Entity.dll

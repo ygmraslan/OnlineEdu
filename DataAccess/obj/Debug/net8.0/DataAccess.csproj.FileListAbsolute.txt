@@ -1,0 +1,17 @@
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/bin/Debug/net8.0/DataAccess.deps.json
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/bin/Debug/net8.0/DataAccess.runtimeconfig.json
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/bin/Debug/net8.0/DataAccess.dll
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/bin/Debug/net8.0/DataAccess.pdb
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/bin/Debug/net8.0/Entity.dll
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/bin/Debug/net8.0/Entity.pdb
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.csproj.AssemblyReference.cache
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.AssemblyInfoInputs.cache
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.AssemblyInfo.cs
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.csproj.CoreCompileInputs.cache
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.csproj.Up2Date
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.dll
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/refint/DataAccess.dll
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.pdb
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.genruntimeconfig.cache
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/ref/DataAccess.dll
