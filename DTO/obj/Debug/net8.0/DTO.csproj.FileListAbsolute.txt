@@ -13,3 +13,4 @@
 /Users/yagmuraslan/Projects/OnlineEdu/DTO/obj/Debug/net8.0/refint/DTO.dll
 /Users/yagmuraslan/Projects/OnlineEdu/DTO/obj/Debug/net8.0/DTO.pdb
 /Users/yagmuraslan/Projects/OnlineEdu/DTO/obj/Debug/net8.0/ref/DTO.dll
+/Users/yagmuraslan/Projects/OnlineEdu/DTO/obj/Debug/net8.0/DTO.sourcelink.json

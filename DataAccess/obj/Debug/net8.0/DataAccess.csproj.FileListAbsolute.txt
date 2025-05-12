@@ -15,3 +15,4 @@
 /Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.pdb
 /Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.genruntimeconfig.cache
 /Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/ref/DataAccess.dll
+/Users/yagmuraslan/Projects/OnlineEdu/DataAccess/obj/Debug/net8.0/DataAccess.sourcelink.json

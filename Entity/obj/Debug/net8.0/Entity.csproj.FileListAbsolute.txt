@@ -12,3 +12,4 @@
 /Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.pdb
 /Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.genruntimeconfig.cache
 /Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/ref/Entity.dll
+/Users/yagmuraslan/Projects/OnlineEdu/Entity/obj/Debug/net8.0/Entity.sourcelink.json

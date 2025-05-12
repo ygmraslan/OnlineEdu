@@ -147,3 +147,4 @@
 /Users/yagmuraslan/Projects/OnlineEdu/OnlineEduApi/obj/Debug/net8.0/OnlineEduApi.genruntimeconfig.cache
 /Users/yagmuraslan/Projects/OnlineEdu/OnlineEduApi/obj/Debug/net8.0/ref/OnlineEduApi.dll
 /Users/yagmuraslan/Projects/OnlineEdu/OnlineEduApi/bin/Debug/net8.0/AutoMapper.dll
+/Users/yagmuraslan/Projects/OnlineEdu/OnlineEduApi/obj/Debug/net8.0/OnlineEduApi.sourcelink.json
