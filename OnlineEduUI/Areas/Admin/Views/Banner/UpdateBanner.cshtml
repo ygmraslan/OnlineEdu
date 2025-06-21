@@ -1,0 +1,16 @@
+@model UpdateBannerDto
+
+@{
+    ViewData["Title"] = "Update Banner Page";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<form method="post">
+    <input type="hidden" asp-for="BannerId"/>
+    <label>Image Url</label>
+    <input type="text" asp-for="ImageUrl" class="form-control"/>
+    <br/>
+    <label>Tittle</label>
+    <input type="text" asp-for="Tittle" class="form-control"/>
+    <br/>
+    <button class="btn btn-outline-primary">Update</button>
+</form>
