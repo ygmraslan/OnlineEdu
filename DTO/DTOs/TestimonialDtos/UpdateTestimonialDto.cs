@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 namespace DTO.DTOs.TestimonialDtos;
 
 public class UpdateTestimonialDto
@@ -7,5 +8,6 @@ public class UpdateTestimonialDto
     public string Tittle { get; set; }
     public string ImageUrl { get; set; }
     public string Comment { get; set; }
+    [Range(1, 5)]
     public int Star { get; set; }
 }

@@ -20,12 +20,13 @@ public class ContactsController(IGenericService<Contact> _contactService,IMapper
     public IActionResult GetById(int id)
     {
         var value = _contactService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_contactService.TGetById(id) is null) return NotFound();
         _contactService.TDelete(id);
         return Ok("The Contact section has been deleted.");
     }

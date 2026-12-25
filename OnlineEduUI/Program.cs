@@ -1,9 +1,17 @@
+using Microsoft.AspNetCore.Mvc;
+using OnlineEduUI.Helpers;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddHttpClient();
-builder.Services.AddControllersWithViews();
+builder.Services.AddHttpClient(ApiClient.Name, client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"]
+        ?? throw new InvalidOperationException("ApiSettings:BaseUrl is not configured."));
+});
+builder.Services.AddControllersWithViews(options =>
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
 var app = builder.Build();
 
@@ -17,6 +25,9 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+// Number inputs always post "199.90"; a fixed culture keeps the server from reading it as 19990.
+app.UseRequestLocalization("en-US");
 
 app.UseRouting();
 

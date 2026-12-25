@@ -1,0 +1,13 @@
+@model ResultBlogDto
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<article class="container section article">
+    <p class="text-secondary mb-2">@Model.BlogDate.ToString("dd MMM yyyy") · @Model.BlogCategory?.Name</p>
+    <h1>@Model.Title</h1>
+    <img src="@Model.ImageUrl" alt=""/>
+    <div class="article-body">@Model.Content</div>
+    <a asp-action="Index">Back to blog</a>
+</article>

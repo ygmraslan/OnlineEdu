@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace OnlineEduApi.Controllers;
 [Route("api/[controller]")]
 [ApiController]
-public class BlogCatagoriesController(IGenericService<BlogCategory> _blogCategoryService,IMapper _mapper): ControllerBase
+public class BlogCatagoriesController(IGenericService<BlogCategory> _blogCategoryService,IMapper _mapper, IBlogService _blogService): ControllerBase
 {
     [HttpGet]
     public IActionResult Get()
@@ -20,12 +20,15 @@ public class BlogCatagoriesController(IGenericService<BlogCategory> _blogCategor
     public IActionResult GetById(int id)
     {
         var value = _blogCategoryService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_blogCategoryService.TGetById(id) is null) return NotFound();
+        if (_blogService.TFilteredCount(x => x.BlogCategoryId == id) > 0)
+            return Conflict("This category still has blogs. Move or delete them first.");
         _blogCategoryService.TDelete(id);
         return Ok("The Blog Category section has been deleted.");
     }

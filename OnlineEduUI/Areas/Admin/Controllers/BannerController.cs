@@ -1,25 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
-using OnlineEduUI.DTOs.AboutDtos;
 using OnlineEduUI.DTOs.BannerDtos;
-using OnlineEduUI.Helpers;
 
 namespace OnlineEduUI.Areas.Admin.Controllers;
-[Area("Admin")]
-[Route("[area]/[controller]/[action]/{id?}")]
-public class BannerController:Controller
-{
-    private readonly HttpClient _client = HttpClientInstance.CreateClient();
 
+public class BannerController(IHttpClientFactory clientFactory) : AdminBaseController(clientFactory)
+{
     public async Task<IActionResult> Index()
     {
         var values = await _client.GetFromJsonAsync<List<ResultBannerDto>>("banners");
         return View(values);
-    }
-
-    public async Task<IActionResult> DeleteBanner(int id)
-    {
-        await _client.DeleteAsync($"banners/{id}");
-        return RedirectToAction(nameof(Index));
     }
 
     public IActionResult CreateBanner()
@@ -30,20 +19,34 @@ public class BannerController:Controller
     [HttpPost]
     public async Task<IActionResult> CreateBanner(CreateBannerDto createBannerDto)
     {
-        await _client.PostAsJsonAsync("banners", createBannerDto);
+        if (!ModelState.IsValid || !await IsSavedAsync(await _client.PostAsJsonAsync("banners", createBannerDto)))
+        {
+            return View(createBannerDto);
+        }
+
         return RedirectToAction(nameof(Index));
     }
 
     public async Task<IActionResult> UpdateBanner(int id)
     {
-        var value=await _client.GetFromJsonAsync<UpdateBannerDto>($"banners/{id}");
+        var value = await _client.GetFromJsonAsync<UpdateBannerDto>($"banners/{id}");
         return View(value);
     }
 
     [HttpPost]
     public async Task<IActionResult> UpdateBanner(UpdateBannerDto updateBannerDto)
     {
-        await _client.PutAsJsonAsync("banners", updateBannerDto);
+        if (!ModelState.IsValid || !await IsSavedAsync(await _client.PutAsJsonAsync("banners", updateBannerDto)))
+        {
+            return View(updateBannerDto);
+        }
+
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    public Task<IActionResult> DeleteBanner(int id)
+    {
+        return DeleteAsync($"banners/{id}");
     }
 }

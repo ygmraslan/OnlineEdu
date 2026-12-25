@@ -21,12 +21,13 @@ public class BannersController(IGenericService<Banner> _bannerService,IMapper _m
     public IActionResult GetById(int id)
     {
         var value = _bannerService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_bannerService.TGetById(id) is null) return NotFound();
         _bannerService.TDelete(id);
         return Ok("The Banner section has been deleted.");
     }

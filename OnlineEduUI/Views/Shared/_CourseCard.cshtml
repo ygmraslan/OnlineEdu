@@ -1,0 +1,10 @@
+@model ResultCourseDto
+
+<div class="card h-100">
+    <img src="@Model.ImageUrl" class="card-img-top" alt="" loading="lazy"/>
+    <div class="card-body d-flex flex-column">
+        <p class="small text-secondary mb-1">@Model.CourseCategory?.Name</p>
+        <h3 class="h5">@Model.Name</h3>
+        <p class="fw-bold mt-auto mb-0">@Model.Price.ToString("N2") ₺</p>
+    </div>
+</div>

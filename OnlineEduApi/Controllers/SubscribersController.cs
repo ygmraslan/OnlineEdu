@@ -20,12 +20,13 @@ public class SubscribersController(IGenericService<Subscriber> _subscriberServic
     public IActionResult GetById(int id)
     {
         var value = _subscriberService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_subscriberService.TGetById(id) is null) return NotFound();
         _subscriberService.TDelete(id);
         return Ok("The Subscriber section has been deleted.");
     }
@@ -33,6 +34,8 @@ public class SubscribersController(IGenericService<Subscriber> _subscriberServic
     [HttpPost]
     public IActionResult Create(CreateSubscriberDto createSubscriberDto)
     {
+        if (_subscriberService.TGetByFilter(x => x.Email == createSubscriberDto.Email) is not null)
+            return Conflict("This e-mail address is already subscribed.");
         var newValue=_mapper.Map<Subscriber>(createSubscriberDto);
         _subscriberService.TCrate(newValue);
         return Ok("The Subscriber section has been created.");

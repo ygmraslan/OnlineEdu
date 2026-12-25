@@ -7,25 +7,34 @@ using Microsoft.AspNetCore.Mvc;
 namespace OnlineEduApi.Controllers;
 [Route("api/[controller]")]
 [ApiController]
-public class CoursesController(IGenericService<Course> _courseService,IMapper _mapper): ControllerBase
+public class CoursesController(ICourseService _courseService,IMapper _mapper): ControllerBase
 {
     [HttpGet]
     public IActionResult Get()
     {
-        var values = _courseService.TGetList();
+        var values = _mapper.Map<List<ResultCourseDto>>(_courseService.TGetCoursesWithCategories());
+        return Ok(values);
+    }
+
+    [HttpGet("GetShownCourses")]
+    public IActionResult GetShownCourses()
+    {
+        var courses = _courseService.TGetCoursesWithCategories().Where(x => x.IsShown).ToList();
+        var values = _mapper.Map<List<ResultCourseDto>>(courses);
         return Ok(values);
     }
 
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {
-        var value = _courseService.TGetById(id);
-        return Ok(value);
+        var value = _mapper.Map<ResultCourseDto>(_courseService.TGetCourseWithCategory(id));
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_courseService.TGetById(id) is null) return NotFound();
         _courseService.TDelete(id);
         return Ok("The Course section has been deleted.");
     }

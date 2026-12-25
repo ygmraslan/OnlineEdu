@@ -1,0 +1,58 @@
+@model CreateMessageDto
+
+@{
+    ViewData["Title"] = "Contact";
+    var contact = ViewBag.Contact as ResultContactDto;
+}
+
+<section class="container section">
+    <h1>Contact</h1>
+    @if (TempData["Success"] is string success)
+    {
+        <div class="alert alert-success" role="status">@success</div>
+    }
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Name</label>
+                    <input asp-for="Name" class="form-control" autocomplete="name"/>
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">E-mail</label>
+                    <input asp-for="Email" class="form-control" autocomplete="email"/>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Subject" class="form-label">Subject</label>
+                    <input asp-for="Subject" class="form-control"/>
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label">Message</label>
+                    <textarea asp-for="Content" class="form-control" rows="6"></textarea>
+                    <span asp-validation-for="Content" class="text-danger"></span>
+                </div>
+                <button class="btn btn-dark">Send message</button>
+            </form>
+        </div>
+        @if (contact is not null)
+        {
+            <div class="col-lg-5">
+                <p class="mb-1">@contact.Address</p>
+                <p class="mb-1">@contact.Phone</p>
+                <p><a href="mailto:@contact.Email">@contact.Email</a></p>
+                @if (!string.IsNullOrWhiteSpace(contact.MapUrl))
+                {
+                    <iframe src="@contact.MapUrl" class="map" title="Map" loading="lazy"></iframe>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

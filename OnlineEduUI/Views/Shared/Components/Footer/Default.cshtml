@@ -1,0 +1,31 @@
+@model FooterViewModel
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-6">
+                <p class="h5">OnlineEdu</p>
+                <p class="mb-0">Practical courses for people who learn by building.</p>
+            </div>
+            @if (Model.Contact is not null)
+            {
+                <div class="col-md-4">
+                    <p class="h6">Contact</p>
+                    <p class="mb-1">@Model.Contact.Address</p>
+                    <p class="mb-1">@Model.Contact.Phone</p>
+                    <p class="mb-0"><a href="mailto:@Model.Contact.Email">@Model.Contact.Email</a></p>
+                </div>
+            }
+            @if (Model.SocialMedias.Count > 0)
+            {
+                <div class="col-md-2">
+                    <p class="h6">Follow</p>
+                    @foreach (var item in Model.SocialMedias)
+                    {
+                        <p class="mb-1"><a href="@item.Url" target="_blank" rel="noopener"><i class="@item.Icon"></i> @item.Tittle</a></p>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</footer>

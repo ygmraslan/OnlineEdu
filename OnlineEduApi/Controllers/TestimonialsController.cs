@@ -20,12 +20,13 @@ public class TestimonialsController(IGenericService<Testimonial> _testimonialSer
     public IActionResult GetById(int id)
     {
         var value = _testimonialService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_testimonialService.TGetById(id) is null) return NotFound();
         _testimonialService.TDelete(id);
         return Ok("The Testimonial section has been deleted.");
     }

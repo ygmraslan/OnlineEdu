@@ -20,12 +20,13 @@ public class SocialMediasController(IGenericService<SocialMedia> _socialMediaSer
     public IActionResult GetById(int id)
     {
         var value = _socialMediaService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_socialMediaService.TGetById(id) is null) return NotFound();
         _socialMediaService.TDelete(id);
         return Ok("The Social Media section has been deleted.");
     }

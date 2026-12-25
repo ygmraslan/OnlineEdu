@@ -1,0 +1,39 @@
+@model CreateBlogDto
+
+@{
+    ViewData["Tittle"] = "Add Blog";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="Title">Title</label>
+        <input type="text" asp-for="Title" class="form-control"/>
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Content">Content</label>
+        <textarea asp-for="Content" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ImageUrl">Image Url</label>
+        <input type="text" asp-for="ImageUrl" class="form-control"/>
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="BlogDate">Date</label>
+        <input type="date" asp-format="{0:yyyy-MM-dd}" asp-for="BlogDate" class="form-control"/>
+        <span asp-validation-for="BlogDate" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="BlogCategoryId">Category</label>
+        <select asp-for="BlogCategoryId" class="form-control" asp-items="ViewBag.Categories">
+            <option value="0">Choose a category</option>
+        </select>
+        <span asp-validation-for="BlogCategoryId" class="text-danger"></span>
+    </div>
+    <button class="btn btn-outline-primary">Save</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

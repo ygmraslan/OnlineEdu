@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace OnlineEduApi.Controllers;
 [Route("api/[controller]")]
 [ApiController]
-public class CourseCatagoriesController(IGenericService<CourseCategory> _courseCategoryService,IMapper _mapper): ControllerBase
+public class CourseCatagoriesController(IGenericService<CourseCategory> _courseCategoryService,IMapper _mapper, ICourseService _courseService): ControllerBase
 {
     [HttpGet]
     public IActionResult Get()
@@ -16,16 +16,26 @@ public class CourseCatagoriesController(IGenericService<CourseCategory> _courseC
         return Ok(values);
     }
 
+    [HttpGet("GetShownCategories")]
+    public IActionResult GetShownCategories()
+    {
+        var values = _courseCategoryService.TGetFilteredList(x => x.IsShown);
+        return Ok(values);
+    }
+
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {
         var value = _courseCategoryService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_courseCategoryService.TGetById(id) is null) return NotFound();
+        if (_courseService.TFilteredCount(x => x.CourseCategoryId == id) > 0)
+            return Conflict("This category still has courses. Move or delete them first.");
         _courseCategoryService.TDelete(id);
         return Ok("The Course Category section has been deleted.");
     }

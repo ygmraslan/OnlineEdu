@@ -21,12 +21,13 @@ public class AboutsController(IGenericService<About> _aboutService,IMapper _mapp
    public IActionResult GetById(int id)
    {
       var value = _aboutService.TGetById(id);
-      return Ok(value);
+      return value is null ? NotFound() : Ok(value);
    }
 
    [HttpDelete("{id}")]
    public IActionResult Delete(int id)
    {
+      if (_aboutService.TGetById(id) is null) return NotFound();
       _aboutService.TDelete(id);
       return Ok("The About section has been deleted.");
    }

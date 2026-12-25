@@ -1,0 +1,3 @@
+.admin-thumb { width: 75px; height: 50px; object-fit: cover; border-radius: 4px; }
+.admin-text { max-width: 380px; max-height: 4.5em; overflow: hidden; }
+.admin-message { white-space: pre-line; max-width: 720px; }

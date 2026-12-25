@@ -1,51 +1,52 @@
 using Microsoft.AspNetCore.Mvc;
 using OnlineEduUI.DTOs.AboutDtos;
-using OnlineEduUI.Helpers;
 
-namespace OnlineEduUI.Areas.Admin.Controllers
+namespace OnlineEduUI.Areas.Admin.Controllers;
+
+public class AboutController(IHttpClientFactory clientFactory) : AdminBaseController(clientFactory)
 {
-    [Area("Admin")]
-    [Route("[area]/[controller]/[action]/{id?}")]
-    
-    public class AboutController: Controller
+    public async Task<IActionResult> Index()
     {
-        private readonly HttpClient _client =HttpClientInstance.CreateClient();
-        
-        public async Task<IActionResult> Index()
+        var values = await _client.GetFromJsonAsync<List<ResultAboutDto>>("abouts");
+        return View(values);
+    }
+
+    public IActionResult CreateAbout()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CreateAbout(CreateAboutDto createAboutDto)
+    {
+        if (!ModelState.IsValid || !await IsSavedAsync(await _client.PostAsJsonAsync("abouts", createAboutDto)))
         {
-            var values =await _client.GetFromJsonAsync<List<ResultAboutDto>>
-                ("abouts");
-            return View(values);
+            return View(createAboutDto);
         }
 
-        public async Task<IActionResult> DeleteAbout(int id)
+        return RedirectToAction(nameof(Index));
+    }
+
+    public async Task<IActionResult> UpdateAbout(int id)
+    {
+        var value = await _client.GetFromJsonAsync<UpdateAboutDto>($"abouts/{id}");
+        return View(value);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> UpdateAbout(UpdateAboutDto updateAboutDto)
+    {
+        if (!ModelState.IsValid || !await IsSavedAsync(await _client.PutAsJsonAsync("abouts", updateAboutDto)))
         {
-            await _client.DeleteAsync($"abouts/{id}");
-            return RedirectToAction(nameof(Index));
+            return View(updateAboutDto);
         }
 
-        public IActionResult CreateAbout()
-        {
-            return View();
-        }
-        [HttpPost]
-        public async Task<IActionResult> CreateAbout(CreateAboutDto createAboutDto)
-        {
-            await _client.PostAsJsonAsync("abouts", createAboutDto);
-            return RedirectToAction(nameof(Index));
-        }
+        return RedirectToAction(nameof(Index));
+    }
 
-        public async Task<IActionResult> UpdateAbout(int id)
-        {
-            var values=await _client.GetFromJsonAsync<UpdateAboutDto>($"abouts/{id}");
-            return View(values);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> UpdateAbout(UpdateAboutDto updateAboutDto)
-        {
-            await _client.PutAsJsonAsync("abouts", updateAboutDto);
-            return RedirectToAction(nameof(Index));
-        }
+    [HttpPost]
+    public Task<IActionResult> DeleteAbout(int id)
+    {
+        return DeleteAsync($"abouts/{id}");
     }
 }

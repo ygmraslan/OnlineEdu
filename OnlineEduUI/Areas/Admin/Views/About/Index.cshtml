@@ -1,46 +1,51 @@
 @model List<ResultAboutDto>
 
 @{
-    ViewData["Tittle"] = "About Page";
+    ViewData["Tittle"] = "About";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var count = 0;
 }
-@{
-    int count = 0;
-}
-<table class="table table-hover">
-    <tr>
-        <th>#</th>
-        <th>Image1</th>
-        <th>Image2</th>
-        <th>Description</th>
-        <th>Item1</th>
-        <th>Item2</th>
-        <th>Item3</th>
-        <th>Item4</th>
-        <th></th>
-    </tr>
-    @foreach (var item in Model)
-    {
-        count++;
+
+<div class="table-responsive">
+    <table class="table table-hover">
         <tr>
-            <th>@count</th>
-            <td><img src="@item.ImageUrl1" style="height: 75px; width: 75px;"/></td>
-            <td><img src="@item.ImageUrl2" style="height: 75px; width: 75px;"/></td>
-            <td>@item.Description</td>
-            <td>@item.Item1</td>
-            <td>@item.Item2</td>
-            <td>@item.Item3</td>
-            <td>@item.Item4</td>
-            <td>
-                <a asp-action="DeleteAbout" asp-controller="About" asp-area="Admin"
-                  asp-route-id="@item.AboutId" class="btn btn-danger">Delete</a>
-                <a asp-action="UpdateAbout" asp-controller="About" asp-area="Admin"
-                   asp-route-id="@item.AboutId"  class="btn btn-info">Update</a>
-                
-            </td>
+            <th>#</th>
+            <th>Description</th>
+            <th>Image 1</th>
+            <th>Image 2</th>
+            <th>Item 1</th>
+            <th>Item 2</th>
+            <th>Item 3</th>
+            <th>Item 4</th>
+            <th></th>
         </tr>
-    }
-</table>
-<br/>
-<a asp-action="CreateAbout" asp-controller="About" asp-area="Admin"
-   class="btn btn-outline-primary">Add New About</a>
+        @foreach (var item in Model)
+        {
+            count++;
+            <tr>
+                <th>@count</th>
+                <td><div class="admin-text">@item.Description</div></td>
+                <td><img src="@item.ImageUrl1" alt="" class="admin-thumb"/></td>
+                <td><img src="@item.ImageUrl2" alt="" class="admin-thumb"/></td>
+                <td>@item.Item1</td>
+                <td>@item.Item2</td>
+                <td>@item.Item3</td>
+                <td>@item.Item4</td>
+                <td class="text-nowrap">
+                    <a asp-action="UpdateAbout" asp-route-id="@item.AboutId" class="btn btn-info btn-sm">Update</a>
+                    <form asp-action="DeleteAbout" asp-route-id="@item.AboutId" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this record?')">
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">There are no records yet.</p>
+}
+
+<a asp-action="CreateAbout" class="btn btn-outline-primary">Add About</a>

@@ -1,8 +1,140 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model HomeViewModel
+
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@if (Model.Banners.Count > 0)
+{
+    <div id="banner" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            @for (var i = 0; i < Model.Banners.Count; i++)
+            {
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+                    <img src="@Model.Banners[i].ImageUrl" class="banner-image" alt=""/>
+                    <div class="banner-text container">
+                        <h1>@Model.Banners[i].Tittle</h1>
+                        <a asp-controller="Course" asp-action="Index" class="btn btn-light btn-lg">Browse courses</a>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (Model.Banners.Count > 1)
+        {
+            <button class="carousel-control-prev" type="button" data-bs-target="#banner" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#banner" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span>
+            </button>
+        }
+    </div>
+}
+
+@if (Model.Categories.Count > 0)
+{
+    <section class="container section">
+        <h2>Categories</h2>
+        <div class="row g-4">
+            @foreach (var item in Model.Categories)
+            {
+                <div class="col-sm-6 col-lg-4">
+                    <a asp-controller="Course" asp-action="Index" asp-route-categoryId="@item.CourseCategoryId" class="category">
+                        <i class="@item.Icon"></i>
+                        <span><strong>@item.Name</strong><br/>@item.Description</span>
+                    </a>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+@if (Model.Courses.Count > 0)
+{
+    <section class="section section-muted">
+        <div class="container">
+            <h2>Courses</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.Courses)
+                {
+                    <div class="col-sm-6 col-lg-4"><partial name="_CourseCard" model="item"/></div>
+                }
+            </div>
+            <a asp-controller="Course" asp-action="Index" class="btn btn-outline-dark mt-4">All courses</a>
+        </div>
+    </section>
+}
+
+@if (Model.About is not null)
+{
+    <section class="container section">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 about-images">
+                <img src="@Model.About.ImageUrl1" alt="" loading="lazy"/>
+                <img src="@Model.About.ImageUrl2" alt="" loading="lazy"/>
+            </div>
+            <div class="col-lg-6">
+                <h2>About us</h2>
+                <p>@Model.About.Description</p>
+                <ul class="about-list">
+                    <li>@Model.About.Item1</li>
+                    <li>@Model.About.Item2</li>
+                    <li>@Model.About.Item3</li>
+                    <li>@Model.About.Item4</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.Testimonials.Count > 0)
+{
+    <section class="section section-muted">
+        <div class="container">
+            <h2>What students say</h2>
+            <div class="row g-4">
+                @foreach (var item in Model.Testimonials)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <figure class="testimonial">
+                            <p class="stars" role="img" aria-label="@item.Star out of 5">@(new string('★', Math.Clamp(item.Star, 0, 5)))</p>
+                            <blockquote>@item.Comment</blockquote>
+                            <figcaption>
+                                <img src="@item.ImageUrl" alt="" loading="lazy"/>
+                                <span><strong>@item.Name</strong><br/>@item.Tittle</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+@if (Model.Blogs.Count > 0)
+{
+    <section class="container section">
+        <h2>From the blog</h2>
+        <div class="row g-4">
+            @foreach (var item in Model.Blogs)
+            {
+                <div class="col-sm-6 col-lg-4"><partial name="_BlogCard" model="item"/></div>
+            }
+        </div>
+    </section>
+}
+
+<section id="subscribe" class="section subscribe">
+    <div class="container">
+        <h2>Get new courses by e-mail</h2>
+        @if (TempData["SubscribeMessage"] is string message)
+        {
+            <p role="status" class="fw-bold">@message</p>
+        }
+        <form asp-controller="Contact" asp-action="Subscribe" method="post" class="subscribe-form">
+            <label for="subscribeEmail" class="visually-hidden">E-mail address</label>
+            <input type="email" id="subscribeEmail" name="Email" class="form-control" placeholder="you@example.com" required/>
+            <button class="btn btn-light">Subscribe</button>
+        </form>
+    </div>
+</section>

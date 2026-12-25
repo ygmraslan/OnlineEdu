@@ -20,12 +20,13 @@ public class MessagesController(IGenericService<Message> _messageService,IMapper
     public IActionResult GetById(int id)
     {
         var value = _messageService.TGetById(id);
-        return Ok(value);
+        return value is null ? NotFound() : Ok(value);
     }
 
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
+        if (_messageService.TGetById(id) is null) return NotFound();
         _messageService.TDelete(id);
         return Ok("The Message section has been deleted.");
     }

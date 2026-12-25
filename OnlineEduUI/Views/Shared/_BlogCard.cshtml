@@ -1,0 +1,9 @@
+@model ResultBlogDto
+
+<div class="card h-100">
+    <img src="@Model.ImageUrl" class="card-img-top" alt="" loading="lazy"/>
+    <div class="card-body">
+        <p class="small text-secondary mb-1">@Model.BlogDate.ToString("dd MMM yyyy") · @Model.BlogCategory?.Name</p>
+        <h3 class="h5"><a asp-area="" asp-controller="Blog" asp-action="Detail" asp-route-id="@Model.BlogId" class="stretched-link">@Model.Title</a></h3>
+    </div>
+</div>

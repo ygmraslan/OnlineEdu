@@ -10,6 +10,8 @@ public class BlogCategoryMapping:Profile
     {
         CreateMap<CreateBlogCategoryDto, BlogCategory>().ReverseMap();
         CreateMap<UpdateBlogCategoryDto, BlogCategory>().ReverseMap();
-        CreateMap<ResultBlogCategoryDto, BlogCategory>().ReverseMap();
+        // Blogs is left out: a blog already carries its category, so mapping it back would loop.
+        CreateMap<BlogCategory, ResultBlogCategoryDto>()
+            .ForMember(x => x.Blogs, o => o.Ignore());
     }
 }

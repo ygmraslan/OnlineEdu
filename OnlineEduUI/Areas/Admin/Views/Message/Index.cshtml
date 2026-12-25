@@ -1,0 +1,41 @@
+@model List<ResultMessageDto>
+
+@{
+    ViewData["Tittle"] = "Messages";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var count = 0;
+}
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Subject</th>
+            <th></th>
+        </tr>
+        @foreach (var item in Model.OrderByDescending(x => x.MessageId))
+        {
+            count++;
+            <tr>
+                <th>@count</th>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.Subject</td>
+                <td class="text-nowrap">
+                    <a asp-action="MessageDetail" asp-route-id="@item.MessageId" class="btn btn-info btn-sm">Read</a>
+                    <form asp-action="DeleteMessage" asp-route-id="@item.MessageId" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this message?')">
+                        <button class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">There are no messages yet.</p>
+}

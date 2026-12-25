@@ -1,0 +1,32 @@
+@model UpdateCourseCategoryDto
+
+@{
+    ViewData["Tittle"] = "Update Course Category";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="CourseCategoryId"/>
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input type="text" asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Icon">Icon</label>
+        <input type="text" asp-for="Icon" class="form-control" placeholder="mdi mdi-web"/>
+        <span asp-validation-for="Icon" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Description">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="custom-control custom-checkbox mb-3">
+        <input type="checkbox" asp-for="IsShown" class="custom-control-input"/>
+        <label asp-for="IsShown" class="custom-control-label">Show on the site</label>
+    </div>
+    <button class="btn btn-outline-primary">Update</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

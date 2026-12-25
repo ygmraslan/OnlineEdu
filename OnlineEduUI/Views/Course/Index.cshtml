@@ -1,0 +1,27 @@
+@model CourseListViewModel
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<section class="container section">
+    <h1>Courses</h1>
+    <nav class="filters" aria-label="Course categories">
+        <a asp-action="Index" class="btn btn-sm @(Model.SelectedCategoryId is null ? "btn-dark" : "btn-outline-dark")">All</a>
+        @foreach (var item in Model.Categories)
+        {
+            <a asp-action="Index" asp-route-categoryId="@item.CourseCategoryId"
+               class="btn btn-sm @(Model.SelectedCategoryId == item.CourseCategoryId ? "btn-dark" : "btn-outline-dark")">@item.Name</a>
+        }
+    </nav>
+    @if (Model.Courses.Count == 0)
+    {
+        <p>There are no courses in this category yet.</p>
+    }
+    <div class="row g-4">
+        @foreach (var item in Model.Courses)
+        {
+            <div class="col-sm-6 col-lg-4"><partial name="_CourseCard" model="item"/></div>
+        }
+    </div>
+</section>

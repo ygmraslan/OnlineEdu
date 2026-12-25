@@ -1,0 +1,16 @@
+@model ResultMessageDto
+
+@{
+    ViewData["Tittle"] = "Message";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h4>@Model.Subject</h4>
+<p class="text-muted">@Model.Name · <a href="mailto:@Model.Email">@Model.Email</a></p>
+<p class="admin-message">@Model.Content</p>
+
+<a asp-action="Index" class="btn btn-outline-secondary btn-sm">Back</a>
+<form asp-action="DeleteMessage" asp-route-id="@Model.MessageId" method="post" class="d-inline"
+      onsubmit="return confirm('Delete this message?')">
+    <button class="btn btn-danger btn-sm">Delete</button>
+</form>

@@ -1,0 +1,27 @@
+@model CreateSocialMediaDto
+
+@{
+    ViewData["Tittle"] = "Add Social Media";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="Tittle">Title</label>
+        <input type="text" asp-for="Tittle" class="form-control"/>
+        <span asp-validation-for="Tittle" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Icon">Icon</label>
+        <input type="text" asp-for="Icon" class="form-control" placeholder="mdi mdi-web"/>
+        <span asp-validation-for="Icon" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Url">Url</label>
+        <input type="text" asp-for="Url" class="form-control"/>
+        <span asp-validation-for="Url" class="text-danger"></span>
+    </div>
+    <button class="btn btn-outline-primary">Save</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

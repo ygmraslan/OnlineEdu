@@ -10,5 +10,6 @@ public class CourseMapping:Profile
     {
         CreateMap<CreateCourseDto, Course>().ReverseMap();
         CreateMap<UpdateCourseDto, Course>().ReverseMap();
+        CreateMap<ResultCourseDto, Course>().ReverseMap();
     }
 }

@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 namespace OnlineEduUI.DTOs.BlogDtos;
 
 public class CreateBlogDto
@@ -7,5 +8,6 @@ public class CreateBlogDto
     public string ImageUrl { get; set; }
     public DateTime BlogDate { get; set; }
     
+    [Range(1, int.MaxValue, ErrorMessage = "Please choose a category.")]
     public int BlogCategoryId { get; set; }
 }

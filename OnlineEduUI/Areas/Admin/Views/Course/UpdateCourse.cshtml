@@ -1,0 +1,39 @@
+@model UpdateCourseDto
+
+@{
+    ViewData["Tittle"] = "Update Course";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="CourseId"/>
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input type="text" asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ImageUrl">Image Url</label>
+        <input type="text" asp-for="ImageUrl" class="form-control"/>
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CourseCategoryId">Category</label>
+        <select asp-for="CourseCategoryId" class="form-control" asp-items="ViewBag.Categories">
+            <option value="0">Choose a category</option>
+        </select>
+        <span asp-validation-for="CourseCategoryId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Price">Price</label>
+        <input type="number" step="0.01" min="0" asp-for="Price" class="form-control"/>
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="custom-control custom-checkbox mb-3">
+        <input type="checkbox" asp-for="IsShown" class="custom-control-input"/>
+        <label asp-for="IsShown" class="custom-control-label">Show on the site</label>
+    </div>
+    <button class="btn btn-outline-primary">Update</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

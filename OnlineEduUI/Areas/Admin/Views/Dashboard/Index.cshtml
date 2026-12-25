@@ -1,0 +1,57 @@
+@model ResultStatisticDto
+
+@{
+    ViewData["Tittle"] = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Course" asp-action="Index" class="card card-hover">
+            <div class="box bg-cyan text-center">
+                <h2 class="font-light text-white"><i class="mdi mdi-keyboard"></i> @Model.ShownCourseCount / @Model.CourseCount</h2>
+                <h6 class="text-white">Courses on site</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="CourseCategory" asp-action="Index" class="card card-hover">
+            <div class="box bg-success text-center">
+                <h2 class="font-light text-white"><i class="mdi mdi-playlist-play"></i> @Model.CourseCategoryCount</h2>
+                <h6 class="text-white">Course categories</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Blog" asp-action="Index" class="card card-hover">
+            <div class="box bg-info text-center">
+                <h2 class="font-light text-white"><i class="mdi mdi-newspaper"></i> @Model.BlogCount</h2>
+                <h6 class="text-white">Blog posts</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Message" asp-action="Index" class="card card-hover">
+            <div class="box bg-warning text-center">
+                <h2 class="font-light text-white"><i class="mdi mdi-comment"></i> @Model.MessageCount</h2>
+                <h6 class="text-white">Messages</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Subscriber" asp-action="Index" class="card card-hover">
+            <div class="box bg-danger text-center">
+                <h2 class="font-light text-white"><i class="mdi mdi-account-multiple"></i> @Model.ActiveSubscriberCount</h2>
+                <h6 class="text-white">Active subscribers</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <a asp-controller="Testimonial" asp-action="Index" class="card card-hover">
+            <div class="box bg-cyan text-center">
+                <h2 class="font-light text-white"><i class="mdi mdi-format-quote"></i> @Model.TestimonialCount</h2>
+                <h6 class="text-white">Testimonials</h6>
+            </div>
+        </a>
+    </div>
+</div>

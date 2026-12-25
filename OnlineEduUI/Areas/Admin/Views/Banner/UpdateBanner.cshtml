@@ -1,16 +1,23 @@
 @model UpdateBannerDto
 
 @{
-    ViewData["Title"] = "Update Banner Page";
+    ViewData["Tittle"] = "Update Banner";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
+
 <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
     <input type="hidden" asp-for="BannerId"/>
-    <label>Image Url</label>
-    <input type="text" asp-for="ImageUrl" class="form-control"/>
-    <br/>
-    <label>Tittle</label>
-    <input type="text" asp-for="Tittle" class="form-control"/>
-    <br/>
+    <div class="form-group">
+        <label asp-for="Tittle">Title</label>
+        <input type="text" asp-for="Tittle" class="form-control"/>
+        <span asp-validation-for="Tittle" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ImageUrl">Image Url</label>
+        <input type="text" asp-for="ImageUrl" class="form-control"/>
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
     <button class="btn btn-outline-primary">Update</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
 </form>

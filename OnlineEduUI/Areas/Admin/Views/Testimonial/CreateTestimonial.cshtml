@@ -1,0 +1,37 @@
+@model CreateTestimonialDto
+
+@{
+    ViewData["Tittle"] = "Add Testimonial";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input type="text" asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Tittle">Title</label>
+        <input type="text" asp-for="Tittle" class="form-control"/>
+        <span asp-validation-for="Tittle" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="ImageUrl">Image Url</label>
+        <input type="text" asp-for="ImageUrl" class="form-control"/>
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Comment">Comment</label>
+        <textarea asp-for="Comment" class="form-control" rows="5"></textarea>
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Star">Star</label>
+        <input type="number" min="1" max="5" asp-for="Star" class="form-control"/>
+        <span asp-validation-for="Star" class="text-danger"></span>
+    </div>
+    <button class="btn btn-outline-primary">Save</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
