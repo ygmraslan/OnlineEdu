@@ -1,3 +1,13 @@
 .admin-thumb { width: 75px; height: 50px; object-fit: cover; border-radius: 4px; }
 .admin-text { max-width: 380px; max-height: 4.5em; overflow: hidden; }
 .admin-message { white-space: pre-line; max-width: 720px; }
+
+.navbar-header .navbar-brand.admin-brand { display: flex; align-items: center; gap: 10px; padding-left: 20px; color: #fff; font-size: 20px; font-weight: 700; }
+.admin-brand:hover { color: #fff; }
+.nav-link.admin-logout { height: 64px; padding: 0 15px; line-height: 64px; background: none; border: 0; cursor: pointer; }
+
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: #1d2b36; }
+.login-card { width: 100%; max-width: 380px; padding: 2rem; background: #fff; border-radius: 10px; }
+.login-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.5rem; font-size: 1.25rem; font-weight: 700; }
+.login-back { display: block; margin-top: 1.25rem; text-align: center; color: #1f7a70; }
+.login-card .validation-summary-errors ul { list-style: none; margin: 0; padding: 0; }

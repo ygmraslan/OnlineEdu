@@ -2,6 +2,7 @@ using AutoMapper;
 using Business.Abstract;
 using DTO.DTOs.MessageDtos;
 using Entity.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineEduApi.Controllers;
@@ -31,6 +32,7 @@ public class SubscribersController(IGenericService<Subscriber> _subscriberServic
         return Ok("The Subscriber section has been deleted.");
     }
 
+    [AllowAnonymous]
     [HttpPost]
     public IActionResult Create(CreateSubscriberDto createSubscriberDto)
     {

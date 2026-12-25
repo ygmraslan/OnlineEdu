@@ -12,7 +12,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <!-- Favicon icon -->
-    <link rel="icon" type="image/png" sizes="16x16" href="~/matrix-admin-master/assets/images/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="~/images/logo.svg">
     <title>Admin Panel - OnlineEdu</title>
     <!-- Custom CSS -->
     <link href="~/matrix-admin-master/assets/libs/magnific-popup/dist/magnific-popup.css" rel="stylesheet">
@@ -51,29 +51,9 @@
                     <!-- ============================================================== -->
                     <!-- Logo -->
                     <!-- ============================================================== -->
-                    <a class="navbar-brand" href="/Admin">
-                        <!-- Logo icon -->
-                        <b class="logo-icon p-l-10">
-                            <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
-                            <!-- Dark Logo icon -->
-                            <img src="~/matrix-admin-master/assets/images/logo-icon.png" alt="homepage" class="light-logo" />
-                           
-                        </b>
-                        <!--End Logo icon -->
-                        <!-- Logo text -->
-                        <span class="logo-text">
-                            <!-- dark Logo text -->
-                            <img src="~/matrix-admin-master/assets/images/logo-text.png" alt="homepage" class="light-logo" />
-                            
-                        </span>
-                        <!-- Logo icon -->
-                        <!-- <b class="logo-icon"> -->
-                        <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
-                        <!-- Dark Logo icon -->
-                        <!-- <img src="assets/images/logo-text.png" alt="homepage" class="light-logo" /> -->
-                            
-                        <!-- </b> -->
-                        <!--End Logo icon -->
+                    <a class="navbar-brand admin-brand" href="/Admin">
+                        <img src="~/images/logo.svg" alt="" width="32" height="32"/>
+                        <span class="logo-text">OnlineEdu</span>
                     </a>
                     <!-- ============================================================== -->
                     <!-- End Logo -->
@@ -103,6 +83,12 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index" target="_blank">View site</a>
+                        </li>
+                        <li class="nav-item">
+                            <form action="/Admin/Logout" method="post">
+                                @Html.AntiForgeryToken()
+                                <button class="nav-link admin-logout" title="@User.Identity?.Name">Sign out</button>
+                            </form>
                         </li>
                     </ul>
                 </div>
@@ -249,7 +235,7 @@
             <!-- End Page wrapper  -->
             <!-- ============================================================== -->
             <footer class="footer text-center">
-                All Rights Reserved by Matrix-admin. Designed and Developed by <a href="https://wrappixel.com">WrapPixel</a>.
+                OnlineEdu &middot; Admin template by <a href="https://wrappixel.com">WrapPixel</a>
             </footer>
         </div>
         <!-- ============================================================== -->

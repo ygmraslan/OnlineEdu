@@ -2,6 +2,7 @@ using AutoMapper;
 using Business.Abstract;
 using DTO.DTOs.CourseCategoryDtos;
 using Entity.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineEduApi.Controllers;
@@ -16,6 +17,7 @@ public class CourseCatagoriesController(IGenericService<CourseCategory> _courseC
         return Ok(values);
     }
 
+    [AllowAnonymous]
     [HttpGet("GetShownCategories")]
     public IActionResult GetShownCategories()
     {

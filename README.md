@@ -18,19 +18,25 @@ An online education platform with a public website, an admin panel and a REST AP
 - Contact form and newsletter subscription
 
 **Admin panel**
+- Sign-in with hashed passwords and a limit on failed attempts
 - Dashboard with content totals
 - Content management for courses, blog posts, categories, banners, about, contact, social media, testimonials and subscribers
 - Inbox for messages sent through the contact form
 
 **API**
+- Token authentication; every endpoint is closed unless it serves the public website
 - CRUD endpoints for every module, documented with Swagger
-- Input validation and meaningful status codes (`400`, `404`, `409`)
+- Input validation and meaningful status codes (`400`, `401`, `404`, `409`, `429`)
 
 ## Screenshots
 
-| Courses | Dashboard | Course management |
-|---|---|---|
-| ![Course list](docs/images/courses.png) | ![Admin dashboard](docs/images/admin-dashboard.png) | ![Course management](docs/images/admin-courses.png) |
+| Courses | Admin sign-in |
+|---|---|
+| ![Course list](docs/images/courses.png) | ![Admin sign-in](docs/images/admin-login.png) |
+
+| Dashboard | Course management |
+|---|---|
+| ![Admin dashboard](docs/images/admin-dashboard.png) | ![Course management](docs/images/admin-courses.png) |
 
 ## Architecture
 
@@ -68,6 +74,13 @@ cd OnlineEdu
 dotnet dev-certs https --trust
 ```
 
+Choose the first admin account. It is stored on your machine only, and the password needs at least 10 characters:
+
+```bash
+dotnet user-secrets set "AdminAccount:Email" "<your e-mail>" --project OnlineEduApi
+dotnet user-secrets set "AdminAccount:Password" "<your password>" --project OnlineEduApi
+```
+
 Start the API and the website in two separate terminals:
 
 ```bash
@@ -78,7 +91,7 @@ dotnet run --project OnlineEduApi --launch-profile https
 dotnet run --project OnlineEduUI --launch-profile https
 ```
 
-On first start in Development, the API creates the database and adds sample content.
+On first start in Development, the API creates the database, the admin account and sample content.
 
 Once both are running, open these addresses on your own machine:
 
@@ -93,10 +106,5 @@ Once both are running, open these addresses on your own machine:
 Keep your connection string out of the repository with user secrets:
 
 ```bash
-dotnet user-secrets init --project OnlineEduApi
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your connection string>" --project OnlineEduApi
 ```
-
-## Status
-
-The project is under development. The admin panel and the API do not require sign-in yet, so run it locally only. Authentication is the next planned step.

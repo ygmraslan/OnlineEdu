@@ -2,6 +2,7 @@ using AutoMapper;
 using Business.Abstract;
 using DTO.DTOs.CourseDtos;
 using Entity.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineEduApi.Controllers;
@@ -16,6 +17,7 @@ public class CoursesController(ICourseService _courseService,IMapper _mapper): C
         return Ok(values);
     }
 
+    [AllowAnonymous]
     [HttpGet("GetShownCourses")]
     public IActionResult GetShownCourses()
     {

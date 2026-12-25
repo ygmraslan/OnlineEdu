@@ -2,6 +2,7 @@ using AutoMapper;
 using Business.Abstract;
 using DTO.DTOs.TestimonialDtos;
 using Entity.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineEduApi.Controllers;
@@ -9,6 +10,7 @@ namespace OnlineEduApi.Controllers;
 [ApiController]
 public class TestimonialsController(IGenericService<Testimonial> _testimonialService,IMapper _mapper):ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public IActionResult Get()
     {
@@ -16,6 +18,7 @@ public class TestimonialsController(IGenericService<Testimonial> _testimonialSer
         return Ok(values);
     }
 
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {

@@ -2,6 +2,7 @@ using AutoMapper;
 using Business.Abstract;
 using DTO.DTOs.AboutDtos;
 using Entity.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineEduApi.Controllers;
@@ -10,14 +11,16 @@ namespace OnlineEduApi.Controllers;
 [ApiController]
 public class AboutsController(IGenericService<About> _aboutService,IMapper _mapper) : ControllerBase
 {
-   [HttpGet]
+    [AllowAnonymous]
+    [HttpGet]
    public IActionResult Get()
    {
       var values = _aboutService.TGetList();
       return Ok(values);
    }
 
-   [HttpGet("{id}")]
+    [AllowAnonymous]
+    [HttpGet("{id}")]
    public IActionResult GetById(int id)
    {
       var value = _aboutService.TGetById(id);

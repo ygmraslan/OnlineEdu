@@ -2,6 +2,7 @@ using AutoMapper;
 using Business.Abstract;
 using DTO.DTOs.BannerDtos;
 using Entity.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineEduApi.Controllers;
@@ -10,6 +11,7 @@ namespace OnlineEduApi.Controllers;
 [ApiController]
 public class BannersController(IGenericService<Banner> _bannerService,IMapper _mapper):ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public IActionResult Get()
     {
@@ -17,6 +19,7 @@ public class BannersController(IGenericService<Banner> _bannerService,IMapper _m
         return Ok(values);
     }
 
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {

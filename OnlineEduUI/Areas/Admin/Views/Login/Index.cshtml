@@ -1,0 +1,37 @@
+@model LoginDto
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Sign in - OnlineEdu</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/logo.svg"/>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true"/>
+</head>
+<body class="login-page">
+<main class="login-card">
+    <div class="login-brand"><img src="~/images/logo.svg" alt="" width="36" height="36"/> OnlineEdu</div>
+    <h1 class="h4 mb-4">Admin sign in</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">E-mail</label>
+            <input asp-for="Email" class="form-control" autocomplete="username" autofocus/>
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="Password" class="form-label">Password</label>
+            <input asp-for="Password" class="form-control" autocomplete="current-password"/>
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <button class="btn btn-dark w-100">Sign in</button>
+    </form>
+    <a href="/" class="login-back">Back to site</a>
+</main>
+</body>
+</html>

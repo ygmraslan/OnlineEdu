@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using OnlineEduUI.Helpers;
 
@@ -5,11 +6,23 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddTransient<ApiTokenHandler>();
 builder.Services.AddHttpClient(ApiClient.Name, client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["ApiSettings:BaseUrl"]
         ?? throw new InvalidOperationException("ApiSettings:BaseUrl is not configured."));
-});
+}).AddHttpMessageHandler<ApiTokenHandler>();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "OnlineEdu.Admin";
+        options.LoginPath = "/Admin/Login";
+        // The cookie must not outlive the API token inside it.
+        options.SlidingExpiration = false;
+    });
+
 builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
@@ -31,6 +44,7 @@ app.UseRequestLocalization("en-US");
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.UseEndpoints(endpoints =>

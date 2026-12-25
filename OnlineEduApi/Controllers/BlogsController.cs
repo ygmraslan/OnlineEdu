@@ -2,6 +2,7 @@ using AutoMapper;
 using Business.Abstract;
 using DTO.DTOs.BlogDtos;
 using Entity.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OnlineEduApi.Controllers;
@@ -10,6 +11,7 @@ namespace OnlineEduApi.Controllers;
 
 public class BlogsController(IBlogService _blogService,IMapper _mapper): ControllerBase
 {
+    [AllowAnonymous]
     [HttpGet]
     public IActionResult Get()
     {
@@ -17,6 +19,7 @@ public class BlogsController(IBlogService _blogService,IMapper _mapper): Control
         return Ok(values);
     }
 
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {

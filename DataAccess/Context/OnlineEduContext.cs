@@ -11,6 +11,7 @@ public class OnlineEduContext: DbContext
         
     }
     
+    public DbSet<AdminUser> AdminUsers { get; set; }
     public DbSet<About>Abouts { get; set; }
     public DbSet<Banner> Banners { get; set; }
     public DbSet<Blog> Blogs { get; set; }
@@ -25,6 +26,9 @@ public class OnlineEduContext: DbContext
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<AdminUser>().Property(x => x.Email).HasMaxLength(256);
+        modelBuilder.Entity<AdminUser>().HasIndex(x => x.Email).IsUnique();
+
         // 'Course' entity'sindeki 'Price' özelliğine hassasiyet ekliyoruz
         modelBuilder.Entity<Course>()
             .Property(c => c.Price)
