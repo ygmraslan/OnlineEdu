@@ -1,54 +1,102 @@
 # OnlineEdu
 
-Online education platform with a public site, an admin panel and a REST API.
-Built with ASP.NET Core 8, Entity Framework Core and SQL Server.
+![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)
+![EF Core 8](https://img.shields.io/badge/EF_Core-8.0-512BD4)
+![SQL Server](https://img.shields.io/badge/SQL_Server-LocalDB-CC2927)
+![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+
+An online education platform with a public website, an admin panel and a REST API, built on an N-tier architecture.
+
+![Home page](docs/images/home.png)
 
 ## Features
 
-**Public site**
-- Home page with banners, categories, courses, testimonials and the latest posts
-- Course list with a category filter
+**Website**
+- Home page with banners, course categories, courses, testimonials and recent blog posts
+- Course list with category filter
 - Blog list and detail pages
 - Contact form and newsletter subscription
 
-**Admin panel** (`/Admin`)
-- Dashboard with totals
-- Create, update and delete screens for courses, blog posts, categories, banners,
-  about, contact, social media, testimonials and subscribers
-- Message inbox
+**Admin panel**
+- Dashboard with content totals
+- Content management for courses, blog posts, categories, banners, about, contact, social media, testimonials and subscribers
+- Inbox for messages sent through the contact form
 
-> The admin panel and the API have no sign-in yet. Do not publish the project as it is.
+**API**
+- CRUD endpoints for every module, documented with Swagger
+- Input validation and meaningful status codes (`400`, `404`, `409`)
 
-## Structure
+## Screenshots
 
-| Project | Role |
+| Courses | Dashboard | Course management |
+|---|---|---|
+| ![Course list](docs/images/courses.png) | ![Admin dashboard](docs/images/admin-dashboard.png) | ![Course management](docs/images/admin-courses.png) |
+
+## Architecture
+
+The website never touches the database. It calls the API over HTTP, and the API works through the service and repository layers.
+
+```mermaid
+flowchart LR
+    UI[OnlineEduUI] -->|HTTP| API[OnlineEduApi]
+    API --> B[Business]
+    B --> D[DataAccess]
+    D --> DB[(SQL Server)]
+```
+
+| Project | Responsibility |
 |---|---|
-| `Entity` | Entities |
-| `DataAccess` | EF Core context, migrations, repositories, sample data |
-| `Business` | Services |
-| `DTO` | Data transfer objects of the API |
-| `OnlineEduApi` | REST API with Swagger |
-| `OnlineEduUI` | MVC site and admin panel, talks to the API over HTTP |
+| `Entity` | Domain entities |
+| `DataAccess` | EF Core context, migrations, repositories and sample data |
+| `Business` | Service layer |
+| `DTO` | Request and response models of the API |
+| `OnlineEduApi` | REST API |
+| `OnlineEduUI` | MVC website and admin panel |
 
 ## Getting started
 
-Requires the .NET 8 SDK and SQL Server LocalDB (or any SQL Server).
+### Requirements
+
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- SQL Server LocalDB, or any SQL Server instance
+
+### Run the project
 
 ```bash
+git clone https://github.com/ygmraslan/OnlineEdu.git
+cd OnlineEdu
 dotnet dev-certs https --trust
+```
+
+Start the API and the website in two separate terminals:
+
+```bash
 dotnet run --project OnlineEduApi --launch-profile https
+```
+
+```bash
 dotnet run --project OnlineEduUI --launch-profile https
 ```
 
-- Site: https://localhost:7131
-- Admin: https://localhost:7131/Admin
-- Swagger: https://localhost:7061/swagger
+On first start in Development, the API creates the database and adds sample content.
 
-In Development the API creates the database and adds sample content on first start.
+Once both are running, open these addresses on your own machine:
 
-To use another SQL Server, keep the connection string out of the repository:
+| | Address |
+|---|---|
+| Website | `https://localhost:7131` |
+| Admin panel | `https://localhost:7131/Admin` |
+| Swagger | `https://localhost:7061/swagger` |
+
+### Use a different SQL Server
+
+Keep your connection string out of the repository with user secrets:
 
 ```bash
 dotnet user-secrets init --project OnlineEduApi
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<your connection string>" --project OnlineEduApi
 ```
+
+## Status
+
+The project is under development. The admin panel and the API do not require sign-in yet, so run it locally only. Authentication is the next planned step.
